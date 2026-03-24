@@ -1,0 +1,597 @@
+\documentclass[referee,pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{lineno}%
+\usepackage[separate-uncertainty=true,multi-part-units=single]{siunitx}
+
+\raggedbottom
+
+\begin{document}
+
+\linenumbers
+
+\title{Crown reduction mitigates drought effects on xylem anatomy and function in sessile oak and Norway spruce}
+
+\author*[1,2,5]{\fnm{Sergei} \sur{Mikhailov}} \email{mikhailov.s@czechglobe.cz}
+\author[1,3]{\fnm{Janko} \sur{Arsi\'{c}}}
+\author[1]{\fnm{Marko} \sur{Stojanovi\'{c}}}
+\author[4]{\fnm{Roman} \sur{Plichta}}
+\author[1,2]{\fnm{Petr} \sur{Hor\'{a}\v{c}ek}}
+
+\affil*[1]{\orgdiv{Department of Xylogenesis and Biomass Allocation}, \orgname{Global Change Research Institute of the Czech Academy of Sciences}, \orgaddress{\street{B\v{e}lidla~986/4a}, \city{Brno}, \postcode{60300}, \country{Czech Republic}}}
+
+\affil[2]{\orgdiv{Department of Wood Science and Wood Technology}, \orgname{Mendel University in Brno}, \orgaddress{\street{Zem\v{e}d\v{e}lsk\'{a}~3}, \city{Brno}, \postcode{61300}, \country{Czech Republic}}}
+
+\affil[3]{\orgdiv{Department of Forest Ecology}, \orgname{Mendel University in Brno}, \orgaddress{\street{Zem\v{e}d\v{e}lsk\'{a}~3}, \city{Brno}, \postcode{61300}, \country{Czech Republic}}}
+
+\affil[4]{\orgdiv{Department of Forest Botany, Dendrology and Geobiocoenology}, \orgname{Mendel University in Brno}, \orgaddress{\street{Zem\v{e}d\v{e}lsk\'{a}~3}, \city{Brno}, \postcode{61300}, \country{Czech Republic}}}
+
+\affil[5]{\orgdiv{Laboratory of Ecology of Plant Communities}, \orgname{Komarov Botanical Institute of the Russian Academy of Sciences}, \orgaddress{\street{Professora Popova~2}, \city{Saint Petersburg}, \postcode{197002}, \country{Russia}}}
+
+\abstract{
+    Following extensive drought-induced tree mortality, robust regeneration material is essential to withstand the initial establishment shock and restore affected areas.
+Bare and exposed sites are especially vulnerable, making the identification of effective mitigation measures particularly important.
+We analyzed stem xylem responses of sessile oak (ring-porous) and Norway spruce (conifer) subjected to two treatments intended to enhance survival under limited water availability.
+Hydrogel in the substrate (H) and a 50~\% crown reduction (CR) were applied to saplings exposed to contrasting water regimes during a two-year experiment.
+Under drought, oak showed strong anatomical acclimation: despite reduced growth, conductivity-related traits, including vessel diameter (D\textsubscript{H}) and total vessel lumen area (TVLA), increased, while functional xylem area (F\textsubscript{X}) remained unchanged.
+Spruce responded more conservatively, mainly preserving F\textsubscript{X}.
+CR induced pronounced anatomical changes in oak, reducing vessel dimensions by up to 40~\% and shifting xylem towards a hydraulically safer configuration, whereas H had negligible effects.
+In spruce, neither CR nor H produced consistent anatomical adjustments, and F\textsubscript{X} was influenced mainly by water availability.
+Therefore, only CR had a clear effect in oak, resulting in safer xylem resembling that of well-watered plants.
+Because CR does not alleviate drought-induced growth reduction, potential trade-offs with competitive ability must be considered.
+These findings highlight species-specific acclimation patterns and suggest that CR may help mitigate drought stress in oak, though its effectiveness and the role of reduction intensity require further testing.
+Future studies should also assess the potential for long-lasting benefits of early CR and H application, including potential belowground responses.
+}
+
+\keywords{wood anatomy, functional xylem area, hydrogel, sapling acclimation, \textit{Quercus petraea}, \textit{Picea abies}}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Forest regeneration after natural disturbance events is typically self-promoted in unmanaged forests and often sufficient to restore damaged stands \citep{novakova2015}.
+At intensively managed sites, however, large-scale deforestation due to tree mortality requires robust regeneration material that can withstand the initial establishment shock and effectively restore the disturbed area, thereby preventing further land degradation \citep{lazaro-gonzalez2023}.
+As the youngest ontogenetic stage in tree development, saplings represent the most sensitive and vulnerable forest component, with compensation mechanisms less developed than in mature plants \citep{grossnickle2012}.
+
+These regeneration challenges are intensified by rising global temperatures and increasing evaporative demand, which are driving massive shifts in terrestrial biota \citep{mcdowell2020}.
+In this context, intense and prolonged hotter droughts have emerged as major factors in forest decline and mortality in Central Europe \citep{senf2020}.
+Such climatic extremes are altering the composition and functioning of forest communities, yet the mechanistic understanding of tree responses to drought, especially in terms of the connection between wood anatomy and hydraulic functioning, remains incomplete \citep{lens2023}.
+This complicates current efforts in forest management, where much discussion has focused on selecting species better adapted to drought conditions \citep{vacek2023}.
+
+In temperate environments, sessile oak (\textit{Quercus petraea} (Matt.) Liebl.) and Norway spruce (\textit{Picea abies} (L.) H. Karst.) are two of the dominant, most widespread and ecologically important tree species, with the latter being the most economically valuable temperate conifer, often cultivated outside its ecological optimum \citep{spiecker2003}.
+Climate projections suggest that Norway spruce will lose dominance at low elevations in Central Europe \citep{krejza2021}, likely being replaced by better-adapted species such as sessile oak, European beech (\textit{Fagus sylvatica} L.), or Douglas-fir (\textit{Pseudotsuga menziesii} (Mirb.) Franco) \citep{konopka2013,fuchs2022}.
+Oak and spruce differ in tree morphology, wood anatomy, and water-use strategies.
+Along the iso--anisohydry spectrum, oak is classified as anisohydric, while spruce is considered isohydric \citep{aranda2000,zavadilova2023}.
+Although both species have shown considerable drought tolerance in some studies \citep{kunert2022}, their divergent ecological strategies may influence competitive ability and long-term survival under changing conditions.
+
+Understanding how such strategies are reflected in xylem traits is therefore essential for predicting species performance.
+At the mechanistic level, tree drought responses can be investigated through complementary analyses of xylem structure and function \citep{fonti2013}.
+Experimental studies on xylem responses to management and growth-modifying treatments remain limited and have typically addressed the effects of elevated CO\textsubscript{2} concentrations \citep{ceulemans2002,watanabe2010,vaz2012,arsic2021}.
+To our knowledge, studies aiming to enhance sapling performance in reforestation have largely focused on irrigation management and tree water status (e.g., \citealt{hahn2025}), while xylem anatomical responses to these treatments have received little attention.
+Here, we applied these analyses to evaluate two practical approaches for mitigating drought impact during sapling establishment: reducing transpiration demand through crown reduction (CR) and improving soil water retention with hydrogel application (H).
+The selection of these treatments was based on their rapid and simple implementation during planting, without the need for specialized equipment or substantial changes to standard management practices (\textit{sensu}~\citealt{biehl2023}).
+
+The first treatment, CR, assumes that a reduced transpiring surface improves the water balance of saplings during drought, potentially compensating for reduced photosynthesis and allowing growth to be maintained \citep{jones2004}.
+Notably, trees possess more leaves than are strictly necessary to support primary metabolism.
+This feature helps them sustain productivity when affected by defoliators or shade competitors.
+In conifers, redundant leaf area may serve as a nutrient reserve \citep{martinez-vilalta2016}.
+Trees also shed their leaves or small branches as a protective mechanism against drought, minimizing excessive water loss under limited water availability \citep{epron1993,dickson1996}.
+Thus, leaf area reduction is a natural protective response \citep{aspelmeier2006,pineda-garcia2013} that does not necessarily lead to a decline in productivity.
+For example, trees can maintain stable stem growth despite losing up to 50~\% of their crown \citep{hoogesteger1992, reiter2025}, likely due to reduced transpiration demand, improved water balance, and more stable photosynthesis that compensates for the reduced assimilation area.
+
+The second treatment, H, involves improving soil moisture retention and may also influence belowground processes, such as root growth and water uptake efficiency.
+Application of H to the substrate may increase its water-holding capacity \citep{apostol2009} and improve plant survival both under drought \citep{tomaskova2020} and following transplanting in field conditions \citep{chirino2011}.
+However, results have been inconsistent, being either positive \citep{jamnicka2013}, mixed \citep{biehl2023}, or even negative \citep{sarvas2007}.
+Overall, the responses of different tree species to H are rather complex \citep{tomaskova2023}.
+
+In both angiosperms and conifers, xylem development during drought is often characterized by the formation of smaller conduits, a modification commonly associated with increased hydraulic safety \citep{fonti2013, montwe2014}.
+As the application of H primarily affects water availability to saplings, neither functional xylem nor xylem anatomical traits are expected to differ substantially from those under untreated conditions.
+In contrast, CR may trigger less predictable responses, as abrupt artificial branch removal can influence both primary and secondary metabolism by altering, for example, phytohormone signaling and non-structural carbohydrate reserves \citep{wiley2013}.
+Reduced growth and shifts in xylem structure following CR may therefore occur as a consequence of decreased foliage area.
+In addition, CR may induce embolism, leading to a further reduction in functional xylem.
+Although both CR and H treatments have previously been tested separately, their simultaneous effect is not yet known.
+Combining them under drought conditions may stabilize transpiration and promote a safer xylem structure, potentially enhancing sapling vitality and survival.
+
+Previously, \citet{arsic2025} assessed the effect of CR in saplings using automatic pivot dendrometers, which capture stem radial variation as an indicator of growth and water-related stem changes.
+This approach revealed a stronger alleviating effect of CR under drought in Norway spruce than in sessile oak.
+However, dendrometers provide only volumetric growth data at the stem level and do not capture cellular-level alterations in the wood.
+Here, we address this limitation by applying anatomical and functional xylem analyses to three-year-old sessile oak and Norway spruce saplings subjected to either H application, 50~\% CR, or their combination under contrasting water regimes over a two-year period (2021--2022).
+We hypothesized that, while drought would strongly alter wood anatomy and function, both H and CR would alleviate these constraints by promoting hydraulically safer xylem and thereby supporting sapling growth.
+We further hypothesized that untreated saplings under drought would show greater loss of functional xylem, whereas treated saplings would maintain a larger conductive xylem area.
+
+\section{Materials and Methods}\label{sec:material-and-methods}
+
+\subsection{Design of experiment}\label{sec:design-of-experiment}
+The experiment was carried out in the garden of the Global Change Research Institute CAS (Brno, Czech Republic) from its establishment in April 2021 until its destructive harvest in October 2022.
+On April 20, 2021, 72 sessile oak and 72 Norway spruce 3-year-old bare-root saplings were transported from a nursery (the University Forest Enterprise Masaryk Forest in K\v{r}tiny, Czech Republic) to the garden.
+Seedlings were taken from moist, dark plastic bags and immediately planted into pots measuring \SI[parse-numbers=false]{27\,{\times}\,27\,{\times}\,40}{\centi\meter}, \SI{20}{\liter} with drainage openings.
+The pots were filled with seedling substrate of high water capacity and fine structure (Klasmann-Deilmann).
+According to the manufacturer's specifications, the substrate consisted of coir, black peat, and white sod peat, had particle sizes of \SIrange{1}{7}{\milli\meter}, a salt level of 0.7 g/L (as KCl), and a pH of 5.5--6.5.
+The nutrients included N (90 mg/L), P (100 mg P\textsubscript{2}O\textsubscript{5}/L), K (250 mg K\textsubscript{2}O/L), and Mg (100 mg/L).
+The mean height and diameter of oak saplings were \SI{80 \pm 10}{\centi\meter} and \SI{10.1 \pm 1.7}{\milli\meter}; of spruce saplings---\SI{30.8 \pm 4.5}{\centi\meter} and \SI{6.7 \pm 1.3}{\milli\meter}, respectively.
+
+Pots were randomly assigned to six plastic containers, each holding 12 saplings of each species, representing either a dry (reduced irrigation) or wet (well-watered) variant.
+The containers were placed under a constructed transparent 3-meter-high roof made of UV-permeable foil to simulate a rainfall exclusion setup.
+Such a setup ensured availability of natural light (and equal evaporative demand for all treatment groups), yet prevented atmospheric water income and excessive heating of saplings.
+
+\subsubsection{On-site measurements}\label{sec:on-site-measurements}
+
+Global radiation (R), air temperature (T), and relative humidity (RH) were recorded hourly year-round with an atmospheric sensor (EMS Brno Minikin RTHi), installed under the roof.
+Vapor pressure deficit (VPD) was calculated using mean daily T and RH.
+To estimate the amount of water in the sapling substrate, the volumetric water content (VWC) was repeatedly measured during the vegetation period in the upper \SI{30}{\centi\meter} with a water content reflectometer (Campbell Scientific CS616). % (9 times)
+Subsequently, watering was adjusted according to VWC.
+
+\subsubsection{Artificial drought and treatment application}\label{sec:artificial-drought-and-treatment-application}
+
+The day after planting the saplings, treatments were assigned.
+All treatments were applied only once at the beginning of the experiment.
+The first group of saplings was left untreated to observe only the effect of subsequent irrigation regime (baseline treatment).
+The second group received liquid hydrogel (Escube) simultaneously with irrigation in a dosage of 1:15 (H).
+Approximately 50~\% of the crown of the third group, including branches and foliage in its lower half, was cut off using pruning shears (CR).
+The last, fourth group was treated with the combination of both hydrogel and crown reduction (H+CR).
+The experiment thus followed a $2\times4$ factorial design, with two moisture counterparts (dry and wet) and four treatment levels (baseline, H, CR, H+CR), applied to both species.
+
+After the application of the aforementioned treatments, from April to June 2021, all saplings were regularly and equally watered to minimize the effect of possible initial transplant shock.
+The reduced irrigation regime, and thus the implementation of artificial drought, started in July 2021 in the dry variant and was maintained until September 2021 at half the dosage received by stress-free saplings in the wet variant.
+In the second year, on April 12, 2022, irrigation was resumed in the wet variant at \SI{1}{\liter} per pot once a week. % (41 mm)
+In the dry variant, irrigation was resumed later, from May 2022, and was adjusted based on the monitored VWC to maintain consistently reduced water availability relative to the wet variant while keeping the saplings alive.
+Because the monitored VWC indicated that drought in the dry variant was not sufficiently pronounced, irrigation was further reduced.
+This adjustment was based on an operational definition of drought severity derived from the sustained contrast in soil moisture between variants rather than on species-specific drought stress thresholds.
+Therefore, in May--June 2022, the dry variant received \SI{0.5}{\liter} once a week, whereas the wet variant received \SI{2}{\liter} once a week.
+In July--September 2022, the dry variant received \SI{0.5}{\liter} twice a week, whereas the wet variant received \SI{2}{\liter} twice a week.
+Overall, the applied irrigation regimes resulted in contrasting soil moisture conditions between the dry and wet variants throughout the growing season (Fig.~\ref{fig:exp}).
+
+\subsection{Functional xylem and wood anatomical analyses}\label{sec:functional-xylem-and-wood-anatomy-analyses}
+
+At the end of the second growing season, sapling height and root-collar diameter were measured, after which the experiment was destructively harvested for functional xylem and anatomical analyses.
+On October 24, 2022, five saplings per treatment combination from each species (40 saplings per species; 80 saplings in total) were selected and transported to the laboratory.
+Saplings from pots where VWC was measured were prioritized, while the remaining ones were selected randomly.
+For this study, the analysis focused primarily on the 2022 tree ring, representing the final year of the experiment.
+
+Methodology for functional xylem analysis was adapted from \citet{gebauer2020}.
+Each sapling was cut gradually downwards up to a certain distance from the apex (\SI{50}{\centi\meter} and \SI{25}{\centi\meter} for oak and spruce, respectively) to relax water tension in the xylem.
+Then, a stem segment was cut close to the root collar, immersed immediately in distilled water, recut and trimmed using a razor blade.
+The stem segment was connected to the flowmeter filled with water solution (aqueous degassed solution of 10 mM KCl filtered to \SI{0.2}{\micro\meter}).
+Using such connection and three-way valves, an aqueous 0.2~\% solution of eosin Y was applied to the stem segment for 10 min under a constant pressure of 3 kPa.
+Stem cross-sections were then cut immediately \SI{3.5}{\centi\meter} above the stem segment base (from the place of dye application) using a sledge microtome (GSL1, \citealt{gartner2014}).
+Images of the stem cross-sections were obtained using an epifluorescence microscope (Olympus BX51) with a fluorescence filter cube (Olympus U-MWU2) equipped with a camera (Canon EOS 1100D).
+Total xylem area (including pith) and functional xylem area (colored by eosin Y dye) were measured using ImageJ (version 1.54n, \url{https://imagej.net/ij}).
+The stem functional xylem area percentage (F\textsubscript{X}) was then calculated for rings of 2021, 2022 and total per cross-section as the ratio of functional to total xylem area.
+
+After hydraulic measurements, additional stem cross-sections (\SI{5}{\milli\meter}--thick) were cut off for wood anatomical analysis near the point the cut for dye injection was made.
+Sample preparation for anatomical analysis was carried out following the method of \citet{fajstavr2019}.
+Before processing, samples were stored in an FAA fixative solution.
+In order to achieve constant thickness across all resulting sections, we used an embedding technique coupled with sectioning on a rotary microtome.
+In the tissue processor (Leica TP1020), samples were first dehydrated in a progressive series of ethanol (70 to 100~\%) and infiltrated with BioClear and paraffin (20 hours in total).
+Then, they were embedded in paraffin blocks, trimmed and cut on an automatic rotary microtome (Leica HistoCore AUTOCUT) to a thickness of \SI{10}{\micro\meter}.
+The resulting transverse sections were placed on microscopic slides.
+Sections on the slides were rinsed with BioClear (twice for 20 min) and 100~\% ethanol (twice for 15 min), double-stained with a 1:1 solution of safranin and Astra blue (10 min), once again quickly rinsed twice with 100~\% ethanol and permanently mounted under a cover glass with Euparal.
+Finalized permanent microscopic slides with transverse sections were observed under a light microscope (Zeiss Axio Scope.A1) in bright field.
+
+Panoramic images covering a selected representative part of the cross-section were captured with a camera (Zeiss Axiocam 305) mounted on the microscope.
+To prepare raw images for measurements, image processing was automated using the ImageMagick library (version 7.1.1, \url{https://imagemagick.org}) to enhance contrast between cell walls and lumens, and to adjust overall brightness and sharpness.
+Xylem traits were measured in the transverse sections and analyzed in both the 2021 and 2022 rings using ImageJ.
+In oak, the surface area of each vessel was estimated within two to three regions of interest, preferably located between multiseriate parenchyma rays.
+In spruce, double cell wall thickness and lumen diameter were sequentially measured in the radial direction toward the cambium in three cell files.
+Finally, the radial width of each tree ring (TRW) was measured in both species.
+
+From the measured parameters, we computed a set of commonly used anatomical metrics for each tree ring (Table~\ref{tbl:traits}).
+In oak, we included all vessel groups (earlywood (EW) and latewood (LW) together) in the analysis, since oak often exhibited a semi-ring-porous wood structure, especially under dry conditions (Sect.~\ref{sec:sessile-oak}), though we are aware that larger EW vessels in ring-porous species contribute most to hydraulic conductivity and serve as better proxies for climate--growth relationships \citep{corcuera2004,garcia-gonzalez2006}.
+However, in spruce, we split EW and LW tracheids because of the easily distinguishable pattern of radial tracheid size variation and the simplicity of applying Mork's criterion.
+
+\begin{table}[htbp]
+\caption{Summary of xylem anatomical and functional parameters assessed in this experiment}\label{tbl:traits}
+\footnotesize
+\begin{tabular}{@{}lllccc@{}}
+\toprule
+Trait & Description & Related & Unit & Sessile oak & Norway spruce \\
+\midrule
+TRW           & Tree-ring width                             & Gr.               & \si{\micro\meter}             & + & + \\
+D\textsubscript{H}     & Conduit hydraulic diameter                & Cond.         & \si{\micro\meter}             & + & + \\
+F\textsubscript{X}     & Functional xylem area                     & Cond.         & \si{\percent}                 & + & + \\
+V\textsubscript{A}     & Mean vessel area                          & Cond.         & \si{\micro\meter\squared}     & + &   \\
+TVLA          & Total vessel lumen area                      & Cond.         & \si{\percent}                 & + &   \\
+LW\textsubscript{\%}   & Latewood percentage                         & Gr., Cond. & \si{\percent}                 &   & + \\
+CWT\textsubscript{EW}  & Cell wall thickness of EW       & Gr., Cond. & \si{\micro\meter}             &   & + \\
+CWT\textsubscript{LW}  & Cell wall thickness of LW       & Gr., Cond. & \si{\micro\meter}             &   & + \\
+TD\textsubscript{EW}   & Tracheid diameter of EW         & Gr., Cond. & \si{\micro\meter}             &   & + \\
+TD\textsubscript{LW}   & Tracheid diameter of LW         & Gr., Cond. & \si{\micro\meter}             &   & + \\
+\bottomrule
+\end{tabular}
+\footnotetext{Abbreviations: Gr.~=~Growth; Cond.~=~Conductivity.}
+\end{table}
+
+\subsection{Statistical analyses}\label{sec:statistical-analysis}
+
+We conducted a two-way ANOVA ($\alpha = 0.05$) to evaluate the effects of watering (dry, wet), treatment (baseline, H, CR, H+CR), and their interaction on each xylem trait, including anatomical variables and F\textsubscript{X}.
+Tukey's post hoc test was applied to assess specific differences between treatment combinations based on our hypotheses and all other pairwise combinations.
+To assess relationships among traits, we computed pairwise Pearson correlation matrices separately for each species and watering regime.
+All analyses were carried out in the R programming language (version 4.4.2, \url{https://cran.r-project.org}).
+
+\section{Results}\label{sec:results}
+
+\subsection{Experimental conditions}\label{sec:experimental-conditions}
+
+From May 1 to October 1, 2022, daily means of R, T, RH, and VPD averaged \SI{160}{\watt\per\meter\squared}, \SI{20}{\celsius}, \SI{66}{\percent}, and \SI{0.8}{\kilo\pascal}.
+VWC differed significantly between dry and wet conditions ($p < 0.0001$) and showed a consistent seasonal pattern across both species (Fig.~\ref{fig:exp}).
+Mean VWC under dry and wet conditions averaged 9~\% and 28~\% in sessile oak, and 11~\% and 30~\% in Norway spruce.
+Under dry conditions, VWC never exceeded 11~\% in oak and 14~\% in spruce, while under wet conditions, it consistently remained above 24~\% in both species.
+Under wet conditions, despite several short-term increases in VWC, no prolonged substrate saturation occurred, and no visual symptoms of waterlogging or root hypoxia were observed.
+Across both dry and wet variants, VWC was generally 5--10~\% higher in samples where CR was applied compared to those without CR.
+This effect was significant in oak under wet conditions ($p = 0.03$) and marginally significant in spruce under dry conditions ($p = 0.06$).
+In contrast, H application did not increase VWC; values remained within the same range as in the untreated baseline.
+
+CR induced a reduction in sapling diameter relative to the untreated baseline and H, but not in height, and therefore affected growth after the experiment (Fig.~\ref{fig:site}; $p < 0.05$).
+No sapling mortality was observed over the two-year study period.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{fig1}
+    \caption{Experimental conditions during the final year of the experiment (2022): a) mean daily, minimum, and maximum air temperature (\SI{}{\celsius}); b) relative humidity (\%) and vapor pressure deficit (\SI{}{\kilo\pascal}); c) volumetric water content (\%, \SI{30}{\centi\meter} depth) of the sapling substrate}
+    \label{fig:exp}
+\end{figure}
+
+\subsection{Wood anatomy and functional xylem}\label{sec:wood-anatomy-and-functional-xylem}
+
+Drought had strong effects on xylem anatomy and functioning, altering both conduit dimensions and functional xylem.
+Treatment responses, however, varied between species.
+Under wet conditions, both species showed positive associations between D\textsubscript{H} and F\textsubscript{X}, together with species-specific correlations involving TRW and wood porosity (Fig.~\ref{fig:corr}).
+Under drought, these relationships shifted markedly, with D\textsubscript{H} becoming strongly and negatively associated with F\textsubscript{X} in both species (Fig.~\ref{fig:corr}).
+
+\begin{figure}[htbp]
+    \centering
+    %\begin{minipage}[c]{0.49\textwidth}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{fig2a} \\ a)
+    %\end{minipage}
+    %\hfill
+    %\begin{minipage}[c]{0.49\textwidth}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{fig2b} \\ b)
+    %\end{minipage}
+    \includegraphics[width=\linewidth]{fig2}
+    \caption{Transverse anatomical sections of sessile oak (a) and Norway spruce (b) saplings at the end of the experiment (2022) under dry and wet conditions, treated with H, CR, and H+CR.
+    Scale bars: \SI{1000}{\micro\meter} for oak and \SI{500}{\micro\meter} for spruce}
+    \label{fig:anatomy}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig3}
+    \caption{Correlation matrix of xylem metrics in sessile oak and Norway spruce, showing divergent trait relationships under dry and wet conditions (including all treatment combinations: H, CR, and H+CR)}
+    \label{fig:corr}
+\end{figure}
+
+\subsubsection{Sessile oak}\label{sec:sessile-oak}
+
+Sessile oak produced a typical ring-porous xylem structure, occasionally transitioning to a semi-ring-porous one with intra-annual density fluctuations (IADFs).
+Under wet conditions, dendritic vessel patterns and wider rings were common, whereas drought strongly reduced TRW (Fig.~\ref{fig:anatomy}a).
+The resulting anatomical parameters for oak are shown in Fig.~\ref{fig:anatomy-oak}.
+Despite reduced growth, oak compensated by forming rings with larger TVLA and vessels of greater D\textsubscript{H} and V\textsubscript{A}.
+Under the most severe dry baseline, rings were extremely narrow, often lacking LW, with a few wide EW vessels occupying up to 30~\% of the ring area.
+These cases corresponded to the highest values of D\textsubscript{H}, V\textsubscript{A}, and TVLA, and the lowest TRW and F\textsubscript{X}.
+Although F\textsubscript{X} itself was not significantly affected by drought or treatments, it remained lowest in the dry baseline (about 25~\% of the ring area).
+CR induced clear anatomical adjustments.
+A two-way ANOVA confirmed significant effects of both watering ($p < 0.0001$) and treatment application ($p < 0.05$) on most anatomical variables (D\textsubscript{H}, V\textsubscript{A}, TVLA), but not on F\textsubscript{X} (Table~\ref{tbl:anova-oak}).
+CR significantly reduced vessel dimensions under drought (up to 40~\% decrease), while H alone had little effect.
+Most notably, CR and H+CR increased TRW by 2.4--2.8 times but only in wet conditions compared to their dry counterparts (Table~\ref{tbl:posthoc-oak}).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig4}
+    \caption{Selected xylem metrics of sessile oak saplings: a) tree-ring width, \si{\micro\meter}; b) functional xylem area, \si{\percent}; c) percentage of total vessel lumen area, \si{\percent}; d) hydraulic vessel diameter, \si{\micro\meter}.
+    The boxplot illustrates the distribution of data for each repetition ($n = 5$).
+    The whiskers extend to the minimum and maximum values, the box represents the interquartile range, the line inside the box denotes the median, and a point indicates the mean value
+    }
+    \label{fig:anatomy-oak}
+\end{figure}
+
+\subsubsection{Norway spruce}\label{sec:norway-spruce}
+
+Norway spruce produced a typical coniferous xylem structure.
+IADFs were present in many samples, including some from the wet variant, and resin ducts occurred frequently across both experimental years (Fig.~\ref{fig:anatomy}b).
+The resulting anatomical parameters for spruce are shown in Fig.~\ref{fig:anatomy-spruce}.
+Compared to oak, spruce showed weaker and more variable responses: drought reduced TRW and F\textsubscript{X}, but other anatomical traits remained largely unchanged.
+Unlike oak, watering significantly influenced F\textsubscript{X} in spruce ($p < 0.01$).
+ANOVA indicated significant effects of watering on D\textsubscript{H}, TD\textsubscript{EW}, and F\textsubscript{X}, and of both watering ($p < 0.0001$) and treatment application ($p < 0.05$) on TRW (Table~\ref{tbl:anova-spruce}).
+Post hoc tests revealed few consistent treatment-related differences, with the clearest effect being an increase in TRW under H+CR in wet conditions, where TRW was 2.0--2.7 times higher than in all dry counterparts ($p < 0.01$; Table~\ref{tbl:posthoc-spruce}).
+Although some traits tended to increase under watering (CWT\textsubscript{LW}, TD\textsubscript{LW}, LW\textsubscript{\%}), these effects were not statistically significant.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig5}
+    \caption{Selected xylem metrics of Norway spruce saplings: a) tree-ring width, \si{\micro\meter}; b) functional xylem area, \si{\percent}; c) latewood share, \si{\percent}; d) hydraulic tracheid diameter, \si{\micro\meter}.
+    The boxplot illustrates the distribution of data for each repetition ($n = 5$).
+    The whiskers extend to the minimum and maximum values, the box represents the interquartile range, the line inside the box denotes the median, and a point indicates the mean value
+    }
+    \label{fig:anatomy-spruce}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+In this work, we examined the impact of two treatments, H and CR, on xylem of sessile oak and Norway spruce saplings under experimental drought conditions.
+Our findings reveal contrasting species strategies, with functional xylem responses complementing anatomical traits in assessing treatment effects:
+in oak, drought strongly affected wood anatomy and reduced TRW, while CR promoted hydraulically safer xylem without significantly altering F\textsubscript{X}; in spruce, drought reduced both F\textsubscript{X} and TRW, but treatment effects were weak and inconsistent.
+
+\subsection{Drought effects on xylem}\label{sec:drought-effects-on-xylem}
+
+Overall, oak and spruce exhibited contrasting drought acclimation strategies consistent with the iso- and anisohydric framework: oak followed a riskier, potentially more productive approach that increased vulnerability to embolism, while spruce adopted a conservative, water-saving strategy that limited growth and elevated the risk of carbon starvation---neither of which is necessarily advantageous \citep{garcia-forner2017}.
+
+In oak, drought strongly affected both growth and wood anatomy, resulting in narrow rings with a high proportion of EW and nearly eliminated LW (Fig.~\ref{fig:anatomy-oak}).
+Oaks are commonly reported to reduce D\textsubscript{H} under drought in different organs to compensate for inhibited hydraulic conductivity and minimize the risk of embolism formation \citep{eilmann2009,galle2010}, with higher values usually associated with favorable water availability \citep{gea-izquierdo2012}.
+In contrast, we observed the highest D\textsubscript{H} in the most stressed oak saplings, consistent with \citet{levanic2011}, who reported that pedunculate oak (\textit{Quercus robur} L.) under drought produced larger EW vessels before dieback.
+\citet{fonti2013} reported that juvenile oaks reduced both radial growth and vessel diameter under drought, forming hydraulically safer xylem with greater repair capacity.
+This suggests that acclimation strategies may differ between ontogenetic stages, with young trees prioritizing hydraulic safety and mature trees sometimes forming riskier wide vessels before decline \citep{rodriguez-zaccaro2019}.
+Our observation of higher D\textsubscript{H} in stressed oak saplings therefore contrasts with the safer xylem strategy often reported for juveniles, and may instead reflect the anisohydric tendency of oak to sustain transpiration despite water limitation \citep{fonti2008}.
+While this is a risky adjustment that increases embolism vulnerability, oaks may partly compensate through mechanisms such as drought-induced leaf shedding \citep{breda2006}.
+In seasonal climates, producing wider vessels can also enhance transport efficiency during short windows of water availability \citep{perez-de-lis2018}.
+
+By contrast, in spruce, drought consistently reduced TRW.
+A possible explanation is that this reflects spruce's isohydric strategy, in which early stomatal closure limits carbon assimilation \citep{tomasella2017}.
+Overall, drought effects on spruce anatomical traits were weak, consistent with earlier studies across ontogenetic stages that reported minimal or inconsistent xylem adjustments \citep{jyske2010,hajickova2021}.
+Such limited plasticity, together with recovery after stress release \citep{jyske2010,montwe2014,hajickova2021}, supports the view that spruce xylem structure is under strong genetic control \citep{hannrup2004}.
+Additionally, Norway spruce can maintain significantly larger hydraulic safety margins, even compared to European beech and Douglas-fir, during extreme drought, further highlighting its inherent hydraulic resilience \citep{schumann2024}.
+
+The negative association between D\textsubscript{H} and F\textsubscript{X} observed under drought (Fig.~\ref{fig:corr}) illustrates the safety--efficiency trade-off in xylem function \citep{hacke2022}: larger conduits provide higher conductivity but also increase vulnerability to embolism, especially under low VWC \citep{jacobsen2023,lens2023}.
+In our study, this trade-off was evident, with higher D\textsubscript{H} coinciding with reduced F\textsubscript{X} in both species during drought, whereas under wet conditions higher D\textsubscript{H} supported greater functional area.
+In dry conditions without CR, oak saplings had lost most of their F\textsubscript{X} by the end of the experiment (Fig.~\ref{fig:anatomy-oak}), whereas spruce preserved a larger portion of it from the previous-year ring (Fig.~\ref{fig:anatomy-spruce}).
+These correlation shifts (Fig.~\ref{fig:corr}) indicate that drought stress alters trait coordination in both species, with consistent directional changes involving D\textsubscript{H}, F\textsubscript{X}, TRW, and wood porosity.
+These findings are in agreement with \citet{martinez-sancho2017}, who showed contrasting F\textsubscript{X} responses between Scots pine (\textit{Pinus sylvestris} L.; a similarly isohydric conifer) and sessile oak.
+
+\subsection{Mitigation potential of H and CR}\label{sec:mitigation-potential-of-h-and-cr}
+
+Although H was expected to enhance drought resilience by maintaining substrate moisture, our results showed no significant impact on stem xylem anatomy or function.
+This is consistent with Fig.~\ref{fig:exp}, where H application did not increase VWC compared to untreated controls.
+Such limited effects may reflect the relatively short duration of our experiment, as H-related benefits may require more time to influence woody tissues \citep{tomaskova2023}.
+Another explanation is that possible H effects occurred mainly belowground, for example in fine root growth or water uptake \citep{biehl2023}, but these processes were not assessed in our study.
+Furthermore, the pot-grown saplings in seedling substrate likely experienced simplified soil--water dynamics compared to field conditions, which may have limited the relevance of H-induced water retention.
+Together, these factors likely constrained our ability to detect stronger H-driven changes in stem xylem.
+
+On the other hand, CR consistently mitigated the effects of drought in oak, promoting the development of hydraulically safer xylem and producing anatomy similar to that of well-watered plants (Fig.~\ref{fig:anatomy-oak}).
+Such conduit size reduction is a well-known acclimation to water deficit \citep{fonti2013,hacke2022}.
+This response aligns with earlier findings of \citet{reiter2025} that moderate crown loss (up to 50~\%) can improve water balance and promote survival during dry periods, and partly with \citet{arsic2025}, who reported a highly beneficial effect of CR in maintaining spruce growth under drought, while oak growth declined regardless of treatment.
+However, this adjustment did not alleviate the drought-induced reduction in growth, and the apparent TRW stimulation under CR and H+CR may largely reflect a watering effect, as no significant differences were observed between the wet baseline and treated saplings (Table~\ref{tbl:posthoc-oak}).
+From a management perspective, these results indicate that CR may help drought-stressed saplings maintain growth-related xylem characteristics comparable to well-watered conditions, thereby alleviating the initial phase of competitive pressure (Fig.~\ref{fig:anatomy-oak}--\ref{fig:anatomy-spruce}).
+Consistent with this, CR reduced diameter growth but not height growth, and no mortality was observed across treatments during the study period.
+CR may thus involve a trade-off between reduced radial growth and potentially safer xylem functioning, thereby supporting sapling survival under drought.
+
+Leaf area reduction, whether from defoliation or stress-induced shedding, lowers transpiration, delays soil water depletion, and can promote plant drought tolerance \citep{fender2011,george-jaeggli2017}.
+In both angiosperms and conifers, even partial leaf area loss can reduce stem growth \citep{puri2015,kidombo2018}, but this effect may be partly offset by increased root biomass allocation and improved access to deeper soil moisture \citep{landhausser2002,aaltonen2016,toca2022,walthert2024,eldhuset2013}.
+Defoliation timing and frequency also shape xylem adjustments: in angiosperms, early-season events may reduce conduit size but increase density, while repeated defoliation can increase vulnerability to embolism \citep{ueda2024a,ueda2024}.
+Comparable effects occur in conifers, where insect defoliation alters tracheid diameter and cell wall structure, particularly in latewood \citep{watanabe2020,axelson2014}.
+
+However, excessive leaf area reduction can create a mismatch between photosynthate supply and water demand, especially if rapid regrowth is not possible \citep{kerr2025}.
+Such imbalance can raise leaf-to-sapwood area ratios beyond hydraulic capacity, increasing mortality risk \citep{kerr2025}---particularly in species that rely on sustained canopy function to maintain carbon reserves \citep{puri2015,mendonca2023}.
+These outcomes underline the need for species-specific evaluation of leaf area management under intensifying drought regimes.
+In this regard, it should also be acknowledged that in our experiment CR involved the removal of small branches in addition to leaves, which, besides reducing the transpiring surface, introduces wounding that may impose an additional physiological cost and potentially increase stress.
+Nevertheless, the aim of this approach was to test a simple, rapid treatment that can be widely applied prior to transplanting, making it operationally realistic for large-scale reforestation efforts.
+
+To our knowledge, this is the first experimental study combining H and CR to assess stem xylem anatomy and functioning in saplings under controlled drought conditions.
+Along with anatomical analysis, it included F\textsubscript{X} assessment, allowing integration of anatomical and physiological perspectives on plant growth responses.
+Future research should explore when CR is most effective and whether applying it early, at the sapling stage, can lead to lasting improvements in growth, xylem structure, and overall stress tolerance.
+It also remains unclear whether repeated application over several growing seasons would be beneficial without sacrificing growth and hydraulic safety \citep{ueda2024}.
+Moreover, our findings encourage future studies to test different intensities of CR (e.g., 25~\% and 75~\%) to identify thresholds beyond which hydraulic benefits are maximized without compromising growth, and to better refine this treatment as a practical tool for reforestation under drought-prone conditions.
+Belowground responses to H should also be considered, as numerous studies report highly variable results \citep{biehl2023,tomaskova2023}.
+Additionally, the lack of significant H effects on wood anatomy and function requires further exploration, particularly in field conditions with natural soil profiles.
+
+\section{Conclusions}\label{sec:conclusions}
+
+In the field experiment, we analyzed anatomical and functional xylem responses of sessile oak and Norway spruce saplings to artificial drought, mitigated by H and CR.
+The two species displayed contrasting strategies under water stress: oak acclimated through substantial anatomical adjustment, whereas spruce maintained stable wood structure and relied on preserving functional xylem.
+Of the two treatments tested, only CR induced strong anatomical changes, especially in oak, shifting xylem structure towards a hydraulically safer one resembling that of well-watered plants.
+However, CR did not compensate for drought-induced growth reduction, and its long-term benefits remain uncertain.
+In contrast, H showed little effect on xylem anatomy or function in either species over the two-year period.
+These findings suggest that CR can influence oak xylem development under drought, though practical implications for forest regeneration should be considered with caution.
+Our results contribute to a better understanding of species-specific drought responses at the cellular level and provide a starting point for evaluating potential tools to enhance the resilience of regeneration material.
+These findings are especially relevant for forest restoration following large-scale disturbances in Central Europe in the context of a changing climate.
+Broader field testing with larger sample sizes and longer monitoring is necessary to validate the long-term effectiveness of CR and to clarify whether H may prove effective under a wider range of environmental conditions.
+
+\backmatter
+
+\bmhead{Supplementary information} The article contains supplementary information.
+\bmhead{Acknowledgements} We are thankful to all colleagues who contributed to the IGR\'{A}\v{C}EK project: Jan Sv\v{e}tl\'{i}k, Lucia Petrovi\v{c}ov\'{a}, Hana Findurov\'{a}, and Emmanuel Opoku.
+We especially thank Luk\'{a}\v{s} Vlachovi\v{c} and Martin Benc for their assistance with microscopic slide preparation for wood anatomical analysis.
+We also thank the editors and two anonymous reviewers for their comments that significantly improved the manuscript.
+
+\section*{Declarations}\label{sec:declarations}
+
+\bmhead{Funding} This work was supported by the IGR\'{A}\v{C}EK project (SGC-2021-013), within the Internal Grant Schemes of Mendel University in Brno, funded by the European Social Fund under the Operational Programme Research, Development and Education (CZ.02.2.69/0.0/0.0/19\_073/0016670).
+The infrastructure facilities used in the experiment were supported by the CzeCOS-BOOST program (EH23\_015/0008207), funded by the Ministry of Education, Youth and Sports of the Czech Republic.
+\bmhead{Contributions} SM, JA designed and maintained the experiment.
+RP performed the functional xylem analysis.
+SM, MS performed the wood anatomical analysis.
+SM, MS, and PH wrote the first draft of the manuscript, and all authors contributed to the preparation of its final version.
+\bmhead{Competing interests} The authors declare no conflict of interest.
+\bmhead{Data availability} The datasets generated and analyzed during this study, including experimental conditions and xylem metrics, as well as the code used to perform the analysis, are available from the corresponding author upon request.
+
+\newpage
+
+\begin{appendices}
+\section{Supplementary Information}\label{sec:supplementary-information}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig6}
+    \caption{Root-collar diameter (\si{\milli\meter}) and height (\si{\centi\meter}) of saplings before and after the experiment.
+    Points indicate mean values, and error bars represent the standard deviation ($n = 5$)
+    }
+    \label{fig:site}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Two-way ANOVA results for sessile oak xylem variables}\label{tbl:anova-oak}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Variable & Source & df & Sum Sq & Mean Sq & F value & $p$-value \\
+\midrule
+D\textsubscript{H}    & watering           & 1  & 875   & 875   & 22.586   & \textbf{0.0000} \\
+                      & treatment          & 3  & 630   & 210   & 5.417    & \textbf{0.0040} \\
+                      & watering:treatment & 3  & 88    & 29    & 0.758    & 0.5260 \\
+                      & Residuals          & 32 & 1240  & 39    &          &        \\
+F\textsubscript{X}    & watering           & 1  & 116   & 116   & 0.419    & 0.5220 \\
+                      & treatment          & 3  & 460   & 153   & 0.555    & 0.6487 \\
+                      & watering:treatment & 3  & 1898  & 633   &          & \textit{0.0975} \\
+                      & Residuals          & 32 & 8851  & 277   &          &        \\
+TRW                   & watering           & 1  & 1803786 & 1803786 & 26.710 & \textbf{0.0000} \\
+                      & treatment          & 3  & 49900 & 16633 & 0.246    & 0.8633 \\
+                      & watering:treatment & 3  & 28492 & 9497  & 0.141    & 0.9349 \\
+                      & Residuals          & 32 & 2161024 & 67532 &         &        \\
+TVLA                  & watering           & 1  & 989   & 989   & 44.545   & \textbf{0.0000} \\
+                      & treatment          & 3  & 255   & 85    & 3.821    & \textbf{0.0190} \\
+                      & watering:treatment & 3  & 111   & 37    & 1.664    & 0.1942 \\
+                      & Residuals          & 32 & 711   & 22    &          &        \\
+V\textsubscript{A}    & watering           & 1  & 4384691 & 4384691 & 33.749 & \textbf{0.0000} \\
+                      & treatment          & 3  & 1874760 & 624920 & 4.810  & \textbf{0.0071} \\
+                      & watering:treatment & 3  & 778755 & 259585 & 1.998  & 0.1341 \\
+                      & Residuals          & 32 & 4157514 & 129922 &        &        \\
+\bottomrule
+\end{tabular}
+\footnotetext{\textbf{Bold}: $p \leq 0.05$; \textit{italic}: $0.05 < p \leq 0.10$.}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Tukey HSD results (adjusted $p$-values) for sessile oak xylem variables}\label{tbl:posthoc-oak}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Combination & D\textsubscript{H} & F\textsubscript{X} & TRW & TVLA & V\textsubscript{A} \\
+\midrule
+dry:H---dry:base    & 0.9792   & 0.4703 & 1.0000 & 0.5627 & 0.9621 \\
+dry:CR---dry:base    & \textit{0.0926} & 0.6154 & 0.9918 & \textbf{0.0160} & \textbf{0.0135} \\
+dry:H+CR---dry:base   & 0.1862   & 0.3040 & 0.9767 & 0.4174 & \textit{0.0605} \\
+wet:H---wet:base    & 1.0000   & 1.0000 & 0.9793 & 0.8481 & 1.0000 \\
+wet:CR---wet:base    & 0.9786   & 0.9735 & 1.0000 & 0.9814 & 0.9997 \\
+wet:H+CR---wet:base   & 0.4541   & 0.9406 & 0.2667 & 1.0000 & 0.9483 \\
+wet:base---dry:base & \textbf{0.0412} & 0.6086 & 0.5646 & \textbf{0.0013} & \textbf{0.0019} \\
+wet:H---dry:H       & 0.4327   & 0.9997 & 0.3498 & 0.9998 & \textbf{0.0294} \\
+wet:CR---dry:CR       & 0.8906   & 0.9750 & 0.9788 & 0.5833 & 0.9286 \\
+wet:H+CR---dry:H+CR     & 0.1379   & 0.7094 & \textit{0.0791} & 0.1662 & 0.2473 \\
+dry:H---wet:base    & 0.2852   & 1.0000 & 0.3867 & 0.1440 & \textbf{0.0302} \\
+dry:CR---wet:base    & 1.0000   & 1.0000 & 0.9245 & 0.9793 & 0.9954 \\
+dry:H+CR---wet:base   & 0.9963   & 0.9995 & 0.9918 & 0.2248 & 0.8740 \\
+dry:CR---dry:H       & 0.4840   & 1.0000 & 0.9615 & 0.6180 & 0.1526 \\
+dry:H+CR---dry:H      & 0.7015   & 1.0000 & 0.9309 & 1.0000 & 0.4335 \\
+dry:CR---wet:H       & 1.0000   & 1.0000 & 0.9220 & 0.3010 & 0.9949 \\
+dry:H+CR---wet:H      & 0.9998   & 0.9931 & 0.9929 & \textbf{0.0092} & 0.8692 \\
+dry:H+CR---dry:CR      & 1.0000   & 0.9994 & 1.0000 & 0.7608 & 0.9984 \\
+dry:H+CR---wet:CR      & 0.7180   & 0.8018 & 0.9990 & \textbf{0.0310} & 0.6189 \\
+wet:H---dry:base    & \textit{0.0771} & 0.7688 & 0.5385 & \textbf{0.0000} & \textbf{0.0019} \\
+wet:CR---dry:base    & \textbf{0.0036} & 0.9892 & 0.7173 & \textbf{0.0001} & \textbf{0.0005} \\
+wet:H+CR---dry:base   & \textbf{0.0002} & 0.9971 & \textbf{0.0031} & \textbf{0.0008} & \textbf{0.0001} \\
+wet:CR---dry:H       & \textbf{0.0408} & 0.9251 & 0.5419 & \textbf{0.0173} & \textbf{0.0094} \\
+wet:H+CR---dry:H      & \textbf{0.0022} & 0.8653 & \textbf{0.0009} & \textit{0.1032} & \textbf{0.0016} \\
+wet:CR---wet:H       & 0.9199   & 0.9957 & 1.0000 & 0.9997 & 0.9998 \\
+wet:H+CR---wet:H      & 0.3024   & 0.9855 & 0.1838 & 0.9123 & 0.9509 \\
+wet:H+CR---dry:CR      & 0.2627   & 0.9433 & \textbf{0.0130} & 0.9515 & 0.5957 \\
+wet:H+CR---wet:CR      & 0.9466   & 1.0000 & 0.1682 & 0.9940 & 0.9976 \\
+\bottomrule
+\end{tabular}
+\footnotetext{\textbf{Bold}: $p \leq 0.05$; \textit{italic}: $0.05 < p \leq 0.10$.}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Two-way ANOVA results for Norway spruce xylem variables}\label{tbl:anova-spruce}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Variable & Source & df & Sum Sq & Mean Sq & F value & $p$-value \\
+\midrule
+CWT\textsubscript{EW}  & watering           & 1  & 0.364     & 0.364     & 4.1815  & \textit{0.0507} \\
+                       & treatment          & 3  & 0.160     & 0.053     & 0.6125  & 0.6128 \\
+                       & watering:treatment & 3  & 0.161     & 0.054     & 0.6162  & 0.6105 \\
+                       & Residuals          & 27 & 2.350     & 0.087     &         &        \\
+CWT\textsubscript{LW}  & watering           & 1  & 0.134     & 0.134     & 0.5338  & 0.4713 \\
+                       & treatment          & 3  & 0.062     & 0.021     & 0.0818  & 0.9693 \\
+                       & watering:treatment & 3  & 0.279     & 0.093     & 0.3699  & 0.7753 \\
+                       & Residuals          & 27 & 6.791     & 0.252     &         &        \\
+F\textsubscript{X}     & watering           & 1  & 2138      & 2138      & 9.5649  & \textbf{0.0041} \\
+                       & treatment          & 3  & 304       & 101       & 0.4537  & 0.7165 \\
+                       & watering:treatment & 3  & 310       & 103       & 0.4616  & 0.7111 \\
+                       & Residuals          & 32 & 7154      & 224       &         &        \\
+LW\textsubscript{\%}   & watering           & 1  & 199       & 199       & 0.5238  & 0.4755 \\
+                       & treatment          & 3  & 767       & 256       & 0.6734  & 0.5759 \\
+                       & watering:treatment & 3  & 682       & 227       & 0.5993  & 0.6210 \\
+                       & Residuals          & 27 & 10247     & 380       &         &        \\
+TD\textsubscript{EW}   & watering           & 1  & 23.115    & 23.115    & 6.3688  & \textbf{0.0178} \\
+                       & treatment          & 3  & 22.651    & 7.550     & 2.0803  & 0.1263 \\
+                       & watering:treatment & 3  & 5.773     & 1.924     & 0.5302  & 0.6654 \\
+                       & Residuals          & 27 & 97.992    & 3.629     &         &        \\
+TD\textsubscript{LW}   & watering           & 1  & 2.302     & 2.302     & 0.7025  & 0.4093 \\
+                       & treatment          & 3  & 0.785     & 0.262     & 0.0798  & 0.9704 \\
+                       & watering:treatment & 3  & 4.531     & 1.510     & 0.4609  & 0.7119 \\
+                       & Residuals          & 27 & 88.467    & 3.277     &         &        \\
+TRW                    & watering           & 1  & 1104254   & 1104254   & 19.5625 & \textbf{0.0001} \\
+                       & treatment          & 3  & 561349    & 187116    & 3.3149  & \textbf{0.0348} \\
+                       & watering:treatment & 3  & 149255    & 49752     & 0.8814  & 0.4631 \\
+                       & Residuals          & 27 & 1524084   & 56448     &         &        \\
+D\textsubscript{H}     & watering           & 1  & 12.060    & 12.060    & 4.8554  & \textbf{0.0363} \\
+                       & treatment          & 3  & 15.837    & 5.279     & 2.1253  & 0.1204 \\
+                       & watering:treatment & 3  & 11.408    & 3.803     & 1.5310  & 0.2291 \\
+                       & Residuals          & 27 & 67.063    & 2.484     &         &        \\
+\bottomrule
+\end{tabular}
+\footnotetext{\textbf{Bold}: $p \leq 0.05$; \textit{italic}: $0.05 < p \leq 0.10$.}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Tukey HSD results (adjusted $p$-values) for Norway spruce xylem variables}\label{tbl:posthoc-spruce}
+\footnotesize
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Combination & CWT\textsubscript{EW} & CWT\textsubscript{LW} & F\textsubscript{X} & LW\% & TD\textsubscript{EW} & TD\textsubscript{LW} & TRW & D\textsubscript{H} \\
+\midrule
+dry:H---dry:base    & 1.0000  & 1.0000  & 0.8671 & 0.9239  & 0.9652 & 1.0000 & 1.0000 & 0.9536 \\
+dry:CR---dry:base    & 1.0000  & 0.9983  & 0.9249 & 0.9955  & 0.9995 & 0.9947 & 0.9918 & 0.9812 \\
+dry:H+CR---dry:base   & 0.9892  & 0.9999  & 0.8574 & 0.9997  & 1.0000 & 0.9999 & 0.9767 & 1.0000 \\
+wet:H---wet:base    & 0.7460  & 1.0000  & 1.0000 & 1.0000  & 0.4974 & 1.0000 & 1.0000 & 0.4446 \\
+wet:CR---wet:base    & 0.9977  & 0.9997  & 1.0000 & 0.9926  & 1.0000 & 1.0000 & 1.0000 & 0.9961 \\
+wet:H+CR---wet:base   & 0.9635  & 1.0000  & 1.0000 & 0.9965  & 1.0000 & 1.0000 & 0.2667 & 0.9716 \\
+wet:base---dry:base & 0.9999  & 0.9975  & 0.9992 & 1.0000  & 0.9564 & 0.9985 & 0.5646 & 0.9748 \\
+wet:H---dry:H       & 0.3989  & 0.9998  & 0.4527 & 0.9589  & 0.3631 & 0.9998 & 0.3498 & 0.4113 \\
+wet:CR---dry:CR       & 0.9944  & 0.9999  & 0.6303 & 0.9998  & 0.9999 & 0.9999 & 0.9788 & 0.9979 \\
+wet:H+CR---dry:H+CR     & 0.9998  & 0.9761  & 0.6413 & 0.9904  & 0.8897 & 0.9261 & \textit{0.0791} & 0.6361 \\
+dry:H---wet:base    & 0.9998  & 0.9997  & 0.5540 & 0.9877  & 1.0000 & 1.0000 & 0.3867 & 1.0000 \\
+dry:CR---wet:base    & 1.0000  & 1.0000  & 0.6550 & 0.9999  & 0.9981 & 1.0000 & 0.9245 & 1.0000 \\
+dry:H+CR---wet:base   & 0.9996  & 0.9662  & 0.5398 & 1.0000  & 0.9783 & 0.9749 & 0.9918 & 0.9895 \\
+dry:CR---dry:H       & 0.9999  & 0.9999  & 1.0000 & 0.9995  & 0.9991 & 0.9997 & 0.9615 & 1.0000 \\
+dry:H+CR---dry:H      & 0.9812  & 0.9978  & 1.0000 & 0.9985  & 0.9842 & 0.9960 & 0.9309 & 0.9800 \\
+dry:CR---wet:H       & 0.6444  & 1.0000  & 0.5519 & 0.9992  & 0.1381 & 1.0000 & 0.9220 & 0.3158 \\
+dry:H+CR---wet:H      & 0.9765  & 0.9668  & 0.4393 & 1.0000  & 0.1290 & 0.9535 & 0.9929 & 0.1388 \\
+dry:H+CR---dry:CR      & 0.9989  & 0.9693  & 1.0000 & 1.0000  & 0.9999 & 0.9487 & 1.0000 & 0.9930 \\
+dry:H+CR---wet:CR      & 1.0000  & 0.9987  & 0.5150 & 0.9992  & 0.9949 & 0.9962 & 0.9990 & 1.0000 \\
+wet:H---dry:base    & 0.5026  & 0.9980  & 0.9961 & 1.0000  & \textit{0.0681} & 0.9956 & 0.5385 & \textit{0.0715} \\
+wet:CR---dry:base    & 0.9670  & 1.0000  & 0.9988 & 0.9479  & 0.9880 & 1.0000 & 0.7173 & 1.0000 \\
+wet:H+CR---dry:base   & 0.8327  & 0.9990  & 0.9999 & 1.0000  & 0.8126 & 0.9893 & \textbf{0.0031} & 0.4899 \\
+wet:CR---dry:H       & 0.9449  & 1.0000  & 0.5291 & 1.0000  & 1.0000 & 1.0000 & 0.5419 & 0.9912 \\
+wet:H+CR---dry:H      & 0.7593  & 0.9999  & 0.6553 & 0.7210  & 0.9997 & 0.9991 & \textbf{0.0009} & 0.9731 \\
+wet:CR---wet:H       & 0.9814  & 0.9998  & 1.0000 & 0.9743  & 0.3603 & 0.9999 & 1.0000 & 0.1279 \\
+wet:H+CR---wet:H      & 0.9987  & 1.0000  & 1.0000 & 0.9989  & 0.6486 & 1.0000 & 0.1838 & 0.9348 \\
+wet:H+CR---dry:CR      & 0.9321  & 1.0000  & 0.7511 & 0.9435  & 0.9650 & 1.0000 & \textbf{0.0130} & 0.9359 \\
+wet:H+CR---wet:CR      & 1.0000  & 0.9999  & 1.0000 & 0.7898  & 0.9989 & 0.9996 & 0.1682 & 0.6657 \\
+\bottomrule
+\end{tabular}
+\footnotetext{\textbf{Bold}: $p \leq 0.05$; \textit{italic}: $0.05 < p \leq 0.10$.}
+\end{table}
+
+\end{appendices}
+
+\clearpage
+
+%\bibliographystyle{sn-basic}
+\bibliography{paper}
+
+\end{document}
